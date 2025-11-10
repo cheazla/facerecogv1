@@ -1,0 +1,46 @@
+/* You can add global styles to this file, and also import other style files */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+
+  }
+
+.large-header {
+	position: fixed;
+	width: 100%;
+	height: 100vh;
+    background: url("assets/img/bg2.jpg") no-repeat center center fixed;
+	background-size: cover;
+	overflow: hidden;
+	z-index: -1;
+}
+
+.container {
+    height: 100vh;
+    width: 100vw;
+  }
+
+.main-title {
+	position: absolute;
+	margin: 0;
+	padding: 0;
+	// color: #f9f1e9;
+	text-align: center;
+	top: 50%;
+	left: 50%;
+	transform: translate3d(-50%,-50%,0);
+	font-size: 4em;
+	font-weight: 400;
+}
+
+.main-title .thin {
+	font-weight: 200;
+}
+
+@media only screen and (max-width : 768px) {
+	.main-title {
+		font-size: 3em;
+	}
+}

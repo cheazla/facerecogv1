@@ -1,0 +1,84 @@
+<app-navbar></app-navbar>
+
+<div class="home-wrapper">
+  <div class="scanner-container">
+    <h1>Face Recognition 1.0</h1>
+
+    <div class="upload-container">
+      <!-- Camera Toggle Button -->
+      <button class="camera-toggle-btn" (click)="toggleCamera()">
+        <i class="fas fa-camera"></i>
+      </button>
+
+      <!-- Camera View -->
+     <!-- Camera View -->
+      <div class="camera-section" *ngIf="showCamera">
+        <div class="camera-container">
+          <video #video width="320" height="240" autoplay></video>
+          
+          <!-- Face Guide Overlay -->
+          <div class="face-guide"></div>
+          
+          <canvas #canvas width="320" height="240" hidden></canvas>
+
+          <p class="camera-instructions">
+            Please align your face within the box. Ensure good lighting and a neutral background.
+          </p>
+        </div>
+      </div>
+
+
+      <!-- Upload Section -->
+      <div class="upload-section">
+        <label for="imageUpload">Upload Image:</label>
+        <input type="file" id="imageUpload" accept="image/*" (change)="onImageUpload($event)" />
+      </div>
+    </div>
+    <button (click)="onScan()">Scan Face</button>
+
+    <!-- Result Card -->
+    <div class="result-card centered" id="resultCard" [style.display]="showResultCard ? 'flex' : 'none'">
+      <!-- Image Preview -->
+      <img [src]="previewImageUrl" id="previewImage" alt="Preview" *ngIf="previewImageUrl" />
+      <img *ngIf="imageUrl" [src]="imageUrl" alt="Matched Image" />
+
+      <!-- Spinner -->
+      <div class="loading-spinner" id="loadingSpinner" [style.display]="isLoading ? 'flex' : 'none'">
+        <div class="green-scan-lines-container">
+          <div class="green-scan-line"></div>
+          <div class="green-scan-line"></div>
+          <div class="green-scan-line"></div>
+          <div class="green-scan-line"></div>
+          <div class="green-scan-line"></div>
+        </div>
+        <div class="spinner"></div>
+        <p>Processing...</p>
+      </div>
+
+      <!-- Scan Result -->
+      <div id="scanResult" [style.display]="showScanResult ? 'block' : 'none'">
+        <h3 style="color: #00ffc8;">Scan Result</h3>
+        <ul style="
+            color: white;
+            text-align: left;
+            list-style-position: inside;
+            padding-left: 0;
+            margin: 0;
+          ">
+          <li><strong>NRIC:</strong> 870192134531</li>
+          <li><strong>NAME:</strong> NUR RAZI BIN ZAINAL</li>
+          <li><strong>AGE:</strong> 34</li>
+          <li>
+            <strong>ADDRESS:</strong> LOT 43A, JALAN SURIA, AMPANG, KUALA
+            LUMPUR
+          </li>
+        </ul>
+      </div>
+
+      <!-- Similarity Percentage -->
+      <div id="percentageText" class="percentage-text" [style.display]="showRectangle ? 'block' : 'none'">
+        {{ percentage }}%
+      </div>
+    </div>
+  </div>
+</div>

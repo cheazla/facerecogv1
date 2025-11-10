@@ -1,0 +1,183 @@
+.top-hover-navbar {
+    position: fixed;
+    top: 50%;
+    left: 20px;
+    transform: translateY(-50%);
+    z-index: 1000;
+  
+    nav {
+      background: #2c3e507d;
+      border-radius: 1.5rem;
+      width: 60px;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+  
+      .nav-title {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 1rem 0.5rem;
+        font-weight: bold;
+        font-size: 1rem;
+        white-space: nowrap;
+      
+        .title-image {
+          width: 30px;
+          height: 30px;
+          border-radius: 50%;
+          object-fit: cover;
+          flex-shrink: 0;
+          filter: invert(1);
+        }
+      
+        .title-text {
+          opacity: 1;
+          width: 0;
+          overflow: hidden;
+          transition: opacity 0.3s ease, width 0.3s ease;
+        }
+      }
+      
+      // Show text only on nav hover
+      nav:hover .nav-title {
+        opacity: 1;
+        width: auto;
+      }
+      
+  
+      .divider {
+        margin: 0.5rem 0;
+        width: 80%;
+        border: none;
+        border-top: 1px solid #ccc;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+  
+      ul {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+  
+        li {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+          height: 45px;
+          color: #fff;
+          cursor: pointer;
+          border-radius: 0.75rem;
+          padding: 0 0.5rem;
+          transition: all 0.3s ease;
+  
+          i {
+            font-size: 18px;
+            width: 100%;
+            text-align: center;
+            transition: all 0.3s ease;
+          }
+  
+          .label {
+            margin-left: 0.5rem;
+            white-space: nowrap;
+            opacity: 0;
+            display: none;
+            transition: opacity 0.3s ease;
+          }
+  
+          &:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+          }
+        }
+  
+        .menu-divider {
+          margin: 0.25rem 0;
+          width: 80%;
+          border: none;
+          border-top: 1px solid #444;
+          opacity: 0;
+          transition: opacity 0.3s ease;
+        }
+      }
+  
+      &:hover {
+        width: 200px;
+      
+        .nav-title,
+        .divider,
+        .menu-divider,
+        ul li .label {
+          opacity: 1;
+          display: inline;
+        }
+      
+        // ⬇️ Fix alignment on hover
+        ul {
+          align-items: stretch; // Ensures li takes full width
+          padding-left: 0.5rem;
+        }
+      
+        ul li {
+          justify-content: flex-start; // Align icon + label to the left
+      
+          i {
+            width: auto;
+            text-align: left;
+            margin-right: 0.5rem; // space between icon and label
+          }
+      
+          .label {
+            text-align: left;
+          }
+        }
+      }
+      
+    }
+  }
+  .sidebar-footer {
+    width: 100%;
+    background-color: #1a252f;
+    padding: 0.75rem;
+    margin-top: 1.5rem;
+    border-radius: 0 0 1.5rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+  
+    .footer-image {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      opacity: 1;
+      transition: opacity 0.3s ease;
+    }
+  
+    .footer-name {
+      font-size: 0.9rem;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+  }
+  
+  nav:hover .sidebar-footer .footer-name {
+    opacity: 1;
+  }
+  
